@@ -1,55 +1,65 @@
 import React from 'react';
-import Logo from './Logo';
 
 const Footer: React.FC = () => {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="site-footer" style={{ backgroundColor: '#0A1409', padding: '80px 28px 32px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div className="footer-logo"><Logo size="md" variant="mono-white" /></div>
+    <footer className="bg-slate-900 text-slate-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <div className="flex items-center gap-2 mb-4">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-sm">P</span>
+              <span className="font-semibold text-white text-lg">PharmaStock</span>
+            </div>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              La plateforme de gestion intelligente pour les pharmacies d'Afrique de l'Ouest.
+            </p>
+          </div>
 
-        <p style={{ marginTop: '16px', fontSize: '14px', color: 'rgba(255,255,255,0.45)', fontStyle: 'italic' }}>
-          L'IA au service de votre pharmacie
-        </p>
+          <div>
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+              Produit
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#fonctionnalites" className="hover:text-emerald-400 transition-colors">Fonctionnalités</a></li>
+              <li><a href="#tarification" className="hover:text-emerald-400 transition-colors">Tarification</a></li>
+              <li><a href="#faq" className="hover:text-emerald-400 transition-colors">FAQ</a></li>
+            </ul>
+          </div>
 
-        <nav style={{ marginTop: '48px', display: 'flex', gap: '32px', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {['À propos', 'Contact', 'Mentions légales', 'Confidentialité'].map(label => (
-            <a
-              key={label}
-              href="#"
-              style={{ fontSize: '14px', fontWeight: 500, color: '#9CA3AF', transition: 'color 0.15s' }}
-              onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.color = '#FFFFFF')}
-              onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.color = '#9CA3AF')}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
+          <div>
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+              Support
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a href="mailto:contact@pharmastock.sn" className="hover:text-emerald-400 transition-colors">
+                  contact@pharmastock.sn
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/221000000000" className="hover:text-emerald-400 transition-colors">
+                  WhatsApp +221 …
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        <div style={{ width: '100%', height: '1px', backgroundColor: '#1A2820', margin: '48px 0 28px' }} />
+          <div>
+            <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+              Légal
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li><a href="#" className="hover:text-emerald-400 transition-colors">Mentions légales</a></li>
+              <li><a href="#" className="hover:text-emerald-400 transition-colors">Politique de confidentialité</a></li>
+              <li><a href="#" className="hover:text-emerald-400 transition-colors">CGU</a></li>
+            </ul>
+          </div>
+        </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
-          <p style={{ fontSize: '14px', color: 'rgba(156,163,175,0.6)', textAlign: 'center' }}>
-            © {year} PharmaStock. Tous droits réservés.
-          </p>
-          <p style={{ fontSize: '14px', color: 'rgba(156,163,175,0.5)', textAlign: 'center' }}>
-            Conçu à Dakar, Sénégal
-          </p>
+        <div className="mt-12 pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
+          © 2026 PharmaStock. Tous droits réservés. Fait avec ❤️ pour les pharmaciens d'Afrique de l'Ouest.
         </div>
       </div>
-
-      <style>{`
-        .footer-logo svg { width: 190px; max-width: 100%; }
-        @media (max-width: 600px) {
-          .site-footer { padding: 56px 20px 28px !important; }
-          .site-footer nav { gap: 20px !important; }
-          .footer-logo svg { width: 150px; }
-        }
-        @media (max-width: 360px) {
-          .footer-logo svg { width: 130px; }
-        }
-      `}</style>
     </footer>
   );
 };

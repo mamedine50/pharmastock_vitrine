@@ -1,34 +1,30 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ForWho from './components/ForWho';
-import AISection from './components/AISection';
-import HowItWorks from './components/HowItWorks';
-import Benefits from './components/Benefits';
-import TypicalCase from './components/TypicalCase';
-import CTASection from './components/CTASection';
+import Pourquoi from './components/Pourquoi';
+import Features from './components/Features';
+import CommentCaMarche from './components/CommentCaMarche';
+import Tarification from './components/Tarification';
+import Confiance from './components/Confiance';
+import FAQ from './components/FAQ';
+import CTAFinal from './components/CTAFinal';
 import Footer from './components/Footer';
-import DemoModal from './components/DemoModal';
 
 const App: React.FC = () => {
-  const [demoOpen, setDemoOpen] = useState(false);
-  const openDemo = () => setDemoOpen(true);
-  const closeDemo = () => setDemoOpen(false);
-
   return (
-    <div style={{ backgroundColor: '#FFFFFF' }}>
-      <Navbar onOpenDemo={openDemo} />
+    <div className="min-h-screen bg-white text-slate-900 antialiased">
+      <Navbar />
       <main>
-        <Hero onOpenDemo={openDemo} />
-        <ForWho />
-        <AISection />
-        <HowItWorks />
-        <Benefits />
-        <TypicalCase />
-        <CTASection onOpenDemo={openDemo} />
+        <Hero />
+        <Pourquoi />
+        <Features />
+        <CommentCaMarche />
+        <Tarification />
+        <Confiance />
+        <FAQ />
+        <CTAFinal />
       </main>
       <Footer />
-      <DemoModal isOpen={demoOpen} onClose={closeDemo} />
     </div>
   );
 };

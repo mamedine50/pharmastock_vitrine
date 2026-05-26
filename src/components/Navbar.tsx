@@ -1,96 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import Logo from './Logo';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
-interface NavbarProps {
-  onOpenDemo: () => void;
-}
+const ACCESS_URL = 'https://app.pharmastock.sn/demander-acces';
 
-const Navbar: React.FC<NavbarProps> = ({ onOpenDemo }) => {
-  const [scrolled, setScrolled] = useState(false);
+const Navbar: React.FC = () => {
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const handle = () => setScrolled(window.scrollY > 16);
-    window.addEventListener('scroll', handle, { passive: true });
-    return () => window.removeEventListener('scroll', handle);
-  }, []);
+  const links = [
+    { href: '#fonctionnalites', label: 'Fonctionnalités' },
+    { href: '#tarification', label: 'Tarification' },
+    { href: '#faq', label: 'FAQ' },
+  ];
 
   return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 200,
-        height: '72px',
-        backgroundColor: scrolled ? 'rgba(255,255,255,0.95)' : '#ffffff',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: `1px solid ${scrolled ? '#F3F4F6' : 'transparent'}`,
-        boxShadow: scrolled ? '0 1px 12px rgba(0,0,0,0.06)' : 'none',
-        transition: 'box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease',
-      }}
-    >
-      <div
-        className="nav-inner"
-        style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 28px',
-          height: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <a
-          href="#"
-          onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="nav-logo"
-          style={{ display: 'flex', alignItems: 'center', lineHeight: 0, flexShrink: 0 }}
-          aria-label="PharmaStock — retour accueil"
-        >
-          <Logo size="sm" variant="compact" />
+    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2" aria-label="PharmaStock - retour en haut">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-sm">P</span>
+          <span className="font-semibold text-slate-900 text-lg tracking-tight">PharmaStock</span>
         </a>
 
-        <motion.button
-          onClick={onOpenDemo}
-          whileHover={{ y: -1, boxShadow: '0 4px 14px rgba(124,58,237,0.3)' }}
-          whileTap={{ scale: 0.97 }}
-          className="nav-cta"
-          style={{
-            background: 'linear-gradient(135deg, #7C3AED 0%, #1B7A3E 100%)',
-            color: '#FFFFFF',
-            border: 'none',
-            borderRadius: '8px',
-            padding: '10px 20px',
-            fontSize: '14px',
-            fontWeight: 600,
-            boxShadow: '0 2px 8px rgba(124,58,237,0.2)',
-            minHeight: '40px',
-            whiteSpace: 'nowrap',
-            cursor: 'pointer',
-          }}
-        >
-          <span className="hide-mobile-text">Réserver une démo</span>
-          <span className="show-mobile-text">Démo</span>
-        </motion.button>
-      </div>
+        <div className="hidden md:flex items-center gap-8">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
 
-      <style>{`
-        .hide-mobile-text { display: inline; }
-        .show-mobile-text { display: none; }
-        .nav-logo svg { width: 148px; max-width: 100%; }
-        @media (max-width: 480px) {
-          .hide-mobile-text { display: none; }
-          .show-mobile-text { display: inline; }
-          .nav-inner { padding: 0 16px !important; }
-          .nav-cta { padding: 8px 14px !important; font-size: 13px !important; }
-          .nav-logo svg { width: 120px; }
-        }
-        @media (max-width: 360px) {
-          .nav-logo svg { width: 100px; }
-        }
-      `}</style>
+        <div className="hidden md:flex items-center">
+          <a
+            href={ACCESS_URL}
+            className="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-500 text-white text-sm font-semibold hover:bg-emerald-600 transition-colors shadow-sm"
+          >
+            Demander un accès
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={open}
+        >
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="md:hidden border-t border-slate-200 bg-white">
+          <div className="px-4 py-4 flex flex-col gap-1">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100"
+              >
+                {l.label}
+              </a>
+            ))}
+            <a
+              href={ACCESS_URL}
+              className="mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-emerald-500 text-white text-sm font-semibold hover:bg-emerald-600"
+            >
+              Demander un accès
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
