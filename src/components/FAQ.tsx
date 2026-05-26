@@ -12,7 +12,7 @@ const items: { q: string; a: string }[] = [
   },
   {
     q: 'Quels modes de paiement acceptez-vous ?',
-    a: "Wave, Orange Money, virement bancaire, espèces. Le setup peut être payé en 2 fois (50% avant formation, 50% à J+15) sur demande. L'abonnement mensuel est facturé le 30 du mois suivant l'activation.",
+    a: "Wave, Orange Money, virement bancaire, espèces. Les modalités précises de paiement sont discutées lors de notre premier échange.",
   },
   {
     q: 'Mes données sont-elles sécurisées ?',
@@ -20,7 +20,7 @@ const items: { q: string; a: string }[] = [
   },
   {
     q: 'Puis-je résilier à tout moment ?',
-    a: "Oui, sans frais. Préavis de 30 jours, par simple email à support@pharmastock.sn. Aucune pénalité, aucune justification demandée. Les frais de mise en service ne sont pas remboursables.",
+    a: "Oui, sans frais. Préavis de 30 jours, par simple email à support@pharmastock.sn. Aucune pénalité, aucune justification demandée.",
   },
   {
     q: 'PharmaStock fonctionne-t-il sans internet ?',
@@ -40,14 +40,14 @@ const FAQ: React.FC = () => {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 sm:py-24 bg-slate-50 scroll-mt-20">
+    <section id="faq" className="py-20 sm:py-28 bg-sand">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4">
+        <div className="text-center mb-12 sm:mb-14">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink mb-4 leading-tight">
             Questions fréquentes
           </h2>
-          <p className="text-lg text-slate-600">
-            Tout ce que vous devez savoir avant de rejoindre le programme.
+          <p className="text-base sm:text-lg text-slate-600">
+            Tout ce que les pharmaciens nous demandent.
           </p>
         </div>
 
@@ -57,28 +57,28 @@ const FAQ: React.FC = () => {
             return (
               <div
                 key={i}
-                className="bg-white border border-slate-200 rounded-xl overflow-hidden"
+                className="bg-white border border-edge rounded-xl overflow-hidden shadow-sm"
               >
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left hover:bg-slate-50 transition-colors"
+                  className="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 sm:py-5 text-left hover:bg-paper transition-colors"
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${i}`}
                 >
-                  <span className="font-semibold text-slate-900 text-sm sm:text-base">
+                  <span className="font-semibold text-ink text-sm sm:text-base pr-2">
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 flex-shrink-0 text-slate-500 transition-transform ${
-                      isOpen ? 'rotate-180' : ''
+                    className={`w-5 h-5 flex-shrink-0 text-slate-500 transition-transform duration-300 ${
+                      isOpen ? 'rotate-180 text-pharma-green-700' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
                   <div
                     id={`faq-answer-${i}`}
-                    className="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600 leading-relaxed text-sm sm:text-base"
+                    className="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600 leading-relaxed text-sm sm:text-base animate-fade-up"
                   >
                     {item.a}
                   </div>
